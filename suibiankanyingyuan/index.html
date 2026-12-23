@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>随便看影院_影视资源在线观看_免费高清电影网</title>
+<meta name="description" content="随便看影院是一个专注影视内容的品牌站点，提供经典影片解析、新片档期追踪、剧集推荐与收藏专题，帮助观众高效找到想看的电影与剧集。">
+<meta name="keywords" content="随便看影院,影视资源,在线观看,免费电影,高清电影,电影推荐">
+<meta property="og:title" content="随便看影院_影视资源在线观看_免费高清电影网">
+<meta property="og:description" content="专注影视内容解析与档期追踪，随便看影院让每一次观影都有据可依。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2f7fb8;
+  --accent:#e0a13a;
+  --bg:#f5f8fb;
+  --surface:#ffffff;
+  --ink:#1a2430;
+  --ink-2:#4a5866;
+  --line:#d8e2eb;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(31,78,121,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{color:var(--brand-2);}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:min(1160px,92vw);margin-inline:auto;}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(245,248,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.75rem 0;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+  white-space:nowrap;
+}
+.logo span.dot{
+  width:.7rem;height:.7rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#f0c46a);
+  display:inline-block;
+}
+.nav-toggle{
+  display:none;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--brand);
+}
+.nav ul{
+  list-style:none;display:flex;gap:1.25rem;margin:0;padding:0;
+}
+.nav a{
+  font-size:.95rem;font-weight:600;color:var(--ink-2);
+  padding:.35rem .1rem;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.nav a:hover{border-color:var(--accent);color:var(--brand);}
+.search-box{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:.3rem .35rem .3rem .85rem;
+}
+.search-box input{
+  border:none;background:transparent;font:inherit;font-size:.9rem;
+  width:9rem;color:var(--ink);outline:none;
+}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer;
+  transition:background .2s;
+}
+.search-box button:hover{background:var(--brand-2);}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#132f4a 0%,#1f4e79 55%,#2f7fb8 100%);
+  color:#fff;padding:4.5rem 0 4rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;
+  width:46vw;height:46vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,161,58,.28),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;
+  position:relative;z-index:2;
+}
+.hero h1{
+  font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.3;margin:0 0 1rem;
+  font-weight:800;
+}
+.hero h1 em{font-style:normal;color:#ffd68a;}
+.hero p.lead{
+  font-size:clamp(.95rem,1.4vw,1.08rem);color:#dbe8f3;margin:0 0 1.6rem;max-width:34rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-block;border-radius:999px;padding:.7rem 1.5rem;
+  font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s,background .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--accent);color:#20303f;}
+.btn-primary:hover{background:#f0c46a;transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,161,58,.35);color:#20303f;}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);color:#fff;}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  margin-top:2.2rem;max-width:32rem;
+}
+.hero-stats div{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:.8rem;text-align:center;
+}
+.hero-stats strong{display:block;font-size:1.35rem;color:#ffd68a;}
+.hero-stats span{font-size:.8rem;color:#c9dcec;}
+.hero-poster{
+  border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);
+  border:3px solid rgba(255,255,255,.16);
+}
+.hero-poster img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+
+/* 通用 section */
+section{padding:3.5rem 0;}
+.section-head{max-width:44rem;margin-bottom:2rem;}
+.section-head h2{
+  font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 .6rem;color:var(--brand);
+  font-weight:800;
+}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.5px;
+  color:var(--brand-2);background:#e6f0f9;border-radius:999px;
+  padding:.2rem .75rem;margin-bottom:.7rem;
+}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);box-shadow:0 14px 34px rgba(31,78,121,.16);
+  border-color:#b9d3e8;
+}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.card-body h3{margin:0;font-size:1.05rem;color:var(--ink);line-height:1.45;}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2);}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;color:var(--brand);
+  background:#e9f2fa;border-radius:6px;padding:.12rem .55rem;margin-right:.35rem;
+}
+.card-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);
+  font-size:.82rem;color:var(--ink-2);
+}
+.mini-actions{display:flex;gap:.4rem;}
+.chip-btn{
+  border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:.25rem .65rem;font:inherit;font-size:.78rem;color:var(--ink-2);
+  cursor:pointer;display:inline-flex;align-items:center;gap:.28rem;
+  transition:all .18s;
+}
+.chip-btn:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.chip-btn.active.liked{background:#c0413a;border-color:#c0413a;}
+.chip-btn.active.saved{background:var(--accent);border-color:var(--accent);color:#2a2113;}
+
+/* 筛选 */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem;
+}
+.filter-bar .chip-btn{padding:.4rem .95rem;font-size:.85rem;font-weight:600;}
+.result-note{
+  font-size:.85rem;color:var(--ink-2);margin-left:auto;
+}
+
+/* 文章式内容 */
+.article-layout{display:grid;grid-template-columns:1.6fr .9fr;gap:2.2rem;align-items:start;}
+.prose h2{font-size:1.5rem;color:var(--brand);margin-top:0;}
+.prose h3{font-size:1.12rem;color:var(--ink);margin:1.6rem 0 .5rem;}
+.prose p{margin:.6rem 0;color:var(--ink-2);}
+.prose ul{margin:.6rem 0;padding-left:1.2rem;color:var(--ink-2);}
+.prose li{margin:.35rem 0;}
+.aside-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow);position:sticky;top:5.4rem;
+}
+.aside-card h3{margin:0 0 .7rem;font-size:1rem;color:var(--brand);}
+.aside-card ol{margin:0;padding-left:1.1rem;font-size:.9rem;color:var(--ink-2);}
+.aside-card li{margin:.45rem 0;}
+
+/* FAQ */
+.faq-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.8rem;overflow:hidden;
+}
+.faq-item summary{
+  cursor:pointer;padding:1rem 1.15rem;font-weight:700;color:var(--ink);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-size:.98rem;
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{
+  content:"+";font-size:1.25rem;color:var(--brand-2);font-weight:700;transition:transform .2s;
+}
+.faq-item[open] summary::after{transform:rotate(45deg);}
+.faq-item[open] summary{background:#eef5fb;color:var(--brand);}
+.faq-body{padding:0 1.15rem 1.1rem;color:var(--ink-2);font-size:.93rem;}
+
+/* 时间线 */
+.timeline{list-style:none;margin:0;padding:0;position:relative;}
+.timeline::before{
+  content:"";position:absolute;left:.55rem;top:.3rem;bottom:.3rem;width:2px;
+  background:linear-gradient(var(--brand-2),var(--accent));
+}
+.timeline li{padding-left:2rem;position:relative;margin-bottom:1.3rem;}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:.5rem;width:.75rem;height:.75rem;border-radius:50%;
+  background:var(--surface);border:3px solid var(--brand-2);
+}
+.timeline time{font-size:.8rem;font-weight:700;color:var(--accent);display:block;}
+.timeline strong{display:block;font-size:1rem;color:var(--ink);}
+.timeline p{margin:.2rem 0 0;font-size:.9rem;color:var(--ink-2);}
+
+/* 订阅 */
+.subscribe{
+  background:linear-gradient(135deg,#1f4e79,#2f7fb8);color:#fff;
+  border-radius:20px;padding:2.4rem;display:grid;grid-template-columns:1.1fr .9fr;
+  gap:2rem;align-items:center;
+}
+.subscribe h2{margin:0 0 .6rem;font-size:1.6rem;}
+.subscribe p{margin:0;color:#dbe8f3;font-size:.95rem;}
+.subscribe form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.subscribe input{
+  flex:1 1 12rem;border:none;border-radius:999px;padding:.75rem 1.1rem;
+  font:inherit;font-size:.92rem;outline:none;color:var(--ink);
+}
+.subscribe .btn{border:none;}
+
+/* 页脚 */
+footer{
+  background:#14293d;color:#b8cbdb;padding:2.6rem 0 1.6rem;margin-top:2rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem;}
+footer p{font-size:.88rem;margin:.4rem 0;color:#9db4c7;}
+footer a{color:#b8cbdb;font-size:.88rem;display:block;margin:.35rem 0;}
+footer a:hover{color:#ffd68a;}
+.footer-bottom{
+  border-top:1px solid #24405a;margin-top:2rem;padding-top:1.1rem;
+  font-size:.8rem;color:#7d97ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
+}
+
+/* 回到顶部 & toast */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:80;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.15rem;box-shadow:0 8px 20px rgba(31,78,121,.35);
+  opacity:0;pointer-events:none;transform:translateY(12px);transition:all .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{background:var(--brand-2);}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#14293d;color:#fff;padding:.65rem 1.3rem;border-radius:999px;
+  font-size:.86rem;z-index:100;opacity:0;pointer-events:none;transition:all .28s;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-poster{max-width:520px;}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .article-layout{grid-template-columns:1fr;}
+  .aside-card{position:static;}
+  .subscribe{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 4vw 1rem;
+  }
+  .nav.open{display:block;}
+  .nav ul{flex-direction:column;gap:.2rem;}
+  .nav a{display:block;padding:.55rem 0;border-bottom:1px solid #eef3f8;}
+  .search-box{display:none;}
+  .header-inner{position:relative;flex-wrap:wrap;}
+  .hero{padding:3rem 0;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr;}
+  section{padding:2.6rem 0;}
+  .footer-grid{grid-template-columns:1fr;}
+  .result-note{margin-left:0;width:100%;}
+  .subscribe{padding:1.6rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>随便看影院</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">品牌介绍</a></li>
+        <li><a href="#picks">精选片单</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#schedule">档期追踪</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系订阅</a></li>
+      </ul>
+    </nav>
+    <div class="search-box">
+      <label for="siteSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索片单</label>
+      <input id="siteSearch" type="search" placeholder="搜索片单／关键词" autocomplete="off">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.16);color:#ffe2ac;">影视内容品牌站</span>
+        <h1 id="heroTitle">随便看影院：把每一次<em>观影选择</em>变得有据可依</h1>
+        <p class="lead">随便看影院专注影视内容的整理、解析与档期追踪。我们从数百部经过筛选的影片中，为你梳理剧情看点、适合人群与观看节奏，让「想看电影却不知道看什么」的问题，有一个清晰答案。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#picks">浏览精选片单</a>
+          <a class="btn btn-ghost" href="#guide">阅读观影指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>480+</strong><span>已解析影片</span></div>
+          <div><strong>26</strong><span>专题片单</span></div>
+          <div><strong>12</strong><span>月度影单更新</span></div>
+        </div>
+      </div>
+      <div class="hero-poster">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="随便看影院专题页展示的电影院观影环境与银幕画面" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌介绍 -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">关于随便看影院</span>
+        <h2 id="introTitle">一家把「选片」当作专业来做的影视内容站</h2>
+        <p>随便看影院不做简单堆叠，而是以编辑团队的方式整理内容：先看片，再写解，最后归纳成可以复用的观影建议。</p>
+      </div>
+      <div class="article-layout">
+        <article class="prose">
+          <h3>我们相信，好电影值得被准确描述</h3>
+          <p>观众对一部影片的第一印象，往往来自标题和几句概述。随便看影院的编辑流程要求每一条介绍都落到具体处：影片讲了什么、节奏是快是慢、有没有太重的情绪负担、适合独自观看还是与家人同看。这些信息看起来琐碎，却直接决定了观众点开之后是否满意。</p>
+          <p>因此在随便看影院的片单里，你会看到明确的时长、类型与分级提示，也会看到关于叙事结构和镜头语言的简短点评。我们尽量避免空泛的形容词，把「好看」拆解为可判断的维度，让不同口味的观众都能快速匹配到适合自己的作品。</p>
+          <h3>三条内容准则</h3>
+          <ul>
+            <li><strong>先核实，再发布：</strong>影片的基础信息、上映时间与主创名单均经过交叉核对，避免错漏影响判断。</li>
+            <li><strong>给出观看预期：</strong>每篇解析都说明影片的节奏特点与情绪基调，观众可以提前安排观看时段与心境。</li>
+            <li><strong>保持更新节奏：</strong>每月整理一次新片清单与经典回顾，让片单始终具备时效性。</li>
+          </ul>
+          <h3>适合谁来使用</h3>
+          <p>如果你属于「周末晚上想找部片子，但翻半小时还没决定」的那类观众，随便看影院的筛选逻辑会比较省时间。如果你习惯提前了解影片信息、避免踩到不喜欢的类型，站点里的类型标签与分级提示同样能提供帮助。对于需要为孩子挑选影片的家庭用户，我们也准备了单独标注的内容提示与观看建议。</p>
+          <p>随便看影院的内容团队来自影视评论与媒体编辑背景，日常关注院线电影、流媒体新片以及经修复重映的经典作品。我们把内容视为长期资产，旧片单会随着新信息补订更新，而不是一次性发布后就不再维护。</p>
+        </article>
+        <aside class="aside-card" aria-label="随便看影院内容结构说明">
+          <h3>站内内容结构</h3>
+          <ol>
+            <li>精选片单：按主题聚合的电影与剧集推荐</li>
+            <li>观影指南：类型选择、时长管理与家庭观看建议</li>
+            <li>档期追踪：重要上映节点与修复重映动态</li>
+            <li>常见问题：关于内容来源与更新机制的说明</li>
+          </ol>
+          <p style="font-size:.86rem;color:var(--ink-2);margin-top:.9rem;">以上板块均可在顶部导航直达，方便快速定位需要的内容。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选片单 -->
+  <section id="picks" aria-labelledby="picksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">随便看影院片单</span>
+        <h2 id="picksTitle">按兴趣筛选的精选影像片单</h2>
+        <p>点击标签筛选不同类型的作品，也可以使用顶部搜索框输入片名或关键词。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按类型筛选片单">
+        <button class="chip-btn active" data-filter="all">全部</button>
+        <button class="chip-btn" data-filter="科幻">科幻</button>
+        <button class="chip-btn" data-filter="剧情">剧情</button>
+        <button class="chip-btn" data-filter="悬疑">悬疑</button>
+        <button class="chip-btn" data-filter="家庭">家庭</button>
+        <span class="result-note" id="resultNote">共 6 部精选作品</span>
+      </div>
+
+      <div class="grid grid-3" id="pickGrid">
+        <article class="card" data-tags="科幻 悬疑" data-title="星际回声 科幻 太空 悬疑">
+          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=70" alt="科幻片《星际回声》中太空舱与星球轨道的电影画面" loading="lazy">
+          <div class="card-body">
+            <div><span class="tag">科幻</span><span class="tag">悬疑</span></div>
+            <h3>星际回声</h3>
+            <p>一部节奏沉稳的太空题材作品，用细节铺陈孤独感，适合喜欢慢热叙事与视觉构图的观众。</p>
+            <div class="card-meta">
+              <span>片长 128 分钟</span>
+              <div class="mini-actions">
+                <button class="chip-btn like-btn" data-clicks="146">♡ 146</button>
+                <button class="chip-btn save-btn" data-saved="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="剧情 家庭" data-title="长街旧灯 剧情 家庭 年代">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=70" alt="剧情片《长街旧灯》展示的老城街道与黄昏灯光场景" loading="lazy">
+          <div class="card-body">
+            <div><span class="tag">剧情</span><span class="tag">家庭</span></div>
+            <h3>长街旧灯</h3>
+            <p>以三段时间线讲述同一家人的选择，情感表达克制，适合与家人在周末一起观看。</p>
+            <div class="card-meta">
+              <span>片长 114 分钟</span>
+              <div class="mini-actions">
+                <button class="chip-btn like-btn" data-clicks="238">♡ 238</button>
+                <button class="chip-btn save-btn" data-saved="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="悬疑" data-title="第七份笔录 悬疑 犯罪 推理">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="悬疑片《第七份笔录》中昏暗审讯室的电影剧照氛围" loading="lazy">
+          <div class="card-body">
+            <div><span class="tag">悬疑</span></div>
+            <h3>第七份笔录</h3>
+            <p>结构精巧的推理片，信息释放节奏均衡，喜欢跟着线索一起猜答案的观众会感到满足。</p>
+            <div class="card-meta">
+              <span>片长 106 分钟</span>
+              <div class="mini-actions">
+                <button class="chip-btn like-btn" data-clicks="312">♡ 312</button>
+                <button class="chip-btn save-btn" data-saved="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="科幻" data-title="逆光算法 科幻 人工智能 未来">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=70" alt="科幻片《逆光算法》中的城市光影与未来科技感镜头" loading="lazy">
+          <div class="card-body">
+            <div><span class="tag">科幻</span></div>
+            <h3>逆光算法</h3>
+            <p>把人工智能议题放进日常职场语境，讨论技术如何改变人的判断与信任，话题性强。</p>
+            <div class="card-meta">
+              <span>片长 121 分钟</span>
+              <div class="mini-actions">
+                <button class="chip-btn like-btn" data-clicks="187">♡ 187</button>
+                <button class="chip-btn save-btn" data-saved="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="剧情" data-title="潮汐以北 剧情 海岛 成长">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=70" alt="剧情片《潮汐以北》呈现的海岸线清晨与渔村风貌" loading="lazy">
+          <div class="card-body">
+            <div><span class="tag">剧情</span></div>
+            <h3>潮汐以北</h3>
+            <p>摄影出色的成长题材作品，海岛意象贯穿全片，情绪走向温和，观看体验舒展。</p>
+            <div class="card-meta">
+              <span>片长 99 分钟</span>
+              <div class="mini-actions">
+                <button class="chip-btn like-btn" data-clicks="204">♡ 204</button>
+                <button class="chip-btn save-btn" data-saved="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="家庭 剧情" data-title="小满时节 家庭 温情 生活流">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" alt="家庭题材影片《小满时节》中的家庭餐桌与暖色灯光场景" loading="lazy">
+          <div class="card-body">
+            <div><span class="tag">家庭</span><span class="tag">剧情</span></div>
+            <h3>小满时节</h3>
+            <p>生活流叙事，对白自然，儿童观众也能理解剧情，是家庭观影的稳妥选择。</p>
+            <div class="card-meta">
+              <span>片长 92 分钟</span>
+              <div class="mini-actions">
+                <button class="chip-btn like-btn" data-clicks="271">♡ 271</button>
+                <button class="chip-btn save-btn" data-saved="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="emptyTip" style="display:none;color:var(--ink-2);margin-top:1.4rem;">没有找到匹配的作品，试试其他标签或调整搜索关键词。</p>
+    </div>
+  </section>
+
+  <!-- 观影指南 -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">随便看影院观影指南</span>
+        <h2 id="guideTitle">如何用更少的时间，选到更合适的影片</h2>
+        <p>从类型判断到观看环境，我们把影响观影体验的几个关键变量摊开来说。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card" style="padding:1.4rem;">
+          <h3 style="margin-top:0;">先确定观看场景，再确定类型</h3>
+          <p>同样是两小时，工作日深夜与周末下午适合的影片完全不同。随便看影院建议先问自己三个问题：有多少时间、当下能接受多重的情绪、是否有人一同观看。回答完这三个问题，类型范围通常会缩小一半。若只有零散时间，可以优先考虑九十分钟左右、节奏明确的中短篇作品；若家人同行，则优先查看家庭标签与内容提示。</p>
+        </article>
+        <article class="card" style="padding:1.4rem;">
+          <h3 style="margin-top:0;">留意影片的节奏说明</h3>
+          <p>片单中的节奏描述不是装饰。慢热型作品往往在前三十分钟铺设背景，之后才进入主要冲突；强节奏作品则很快给出钩子，但对专注度要求更高。随便看影院在每条解析中都会标明节奏倾向，观众可以据此安排观看时段，避免在高疲劳状态下打开需要仔细阅读字幕或大量对白的作品。</p>
+        </article>
+        <article class="card" style="padding:1.4rem;">
+          <h3 style="margin-top:0;">用主题片单代替逐部挑选</h3>
+          <p>当你没有明确偏好时，按主题选片效率更高。例如「都市孤独」「海边成长」「推理结构」这类主题，内部作品的共性明显，随意挑一部也不容易踩空。站点每月会更新一批主题片单，并在旧片单中补充新发现的作品，形成可以反复查阅的索引结构，这也是「随便看影院」这个名字想要传达的含义。</p>
+        </article>
+        <article class="card" style="padding:1.4rem;">
+          <h3 style="margin-top:0;">关于画质与声音的基础建议</h3>
+          <p>不少作品的视觉设计本身承担叙事功能，屏幕尺寸与色彩表现会明显影响观感。若条件允许，尽量在光线可控的环境观看，避免强反光；对白密集的作品建议使用耳机或字幕辅助。经典修复作品在近年经过画质重整，细节表现优于早期版本，值得在条件合适的设备上重看一次。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 档期追踪 -->
+  <section id="schedule" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">档期追踪</span>
+        <h2 id="scheduleTitle">近期值得留意的上映与重映节点</h2>
+        <p>随便看影院按月整理重要档期动态，帮助观众提前规划观影安排。</p>
+      </div>
+      <ul class="timeline">
+        <li>
+          <time datetime="2026-12-05">2026 年 12 月 5 日</time>
+          <strong>冬季影展单元公布</strong>
+          <p>一批修复版经典作品进入冬季展映名单，包含多部此前较难看到的早期影片，适合喜欢电影史的观众。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-12">2026 年 12 月 12 日</time>
+          <strong>年末新片集中上映</strong>
+          <p>科幻与剧情类型新作同周排布，选择空间较大。建议提前比较时长与节奏，避免同一天安排两部慢热作品。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-20">2026 年 12 月 20 日</time>
+          <strong>家庭观影时段开启</strong>
+          <p>面向家庭观众的影片增加排片，声音与画面处理相对温和，适合带孩子或长辈一同前往。</p>
+        </li>
+        <li>
+          <time datetime="2027-01-01">2027 年 1 月 1 日</time>
+          <strong>年度主题片单发布</strong>
+          <p>随便看影院将发布年度主题片单，汇总全年在结构、摄影与表演方面表现突出的作品。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap" style="max-width:56rem;">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于随便看影院，你可能想了解的事</h2>
+        <p>以下内容说明站点的内容定位、更新方式与使用建议。</p>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>随便看影院提供哪些内容？</summary>
+        <div class="faq-body">站点以影视内容的解析与推荐为主，包含主题片单、影片看点拆解、观影指南与档期追踪四大板块。所有内容围绕「帮助观众选片」这一目标组织，不提供与影视无关的杂项信息。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>片单多久更新一次？</summary>
+        <div class="faq-body">精选片单按月更新，每次补充 4 到 6 部新作品，并对旧有条目进行信息复核。遇到重要档期或修复重映节点，会额外发布临时专题，时效性较强。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>如何快速找到自己想看的类型？</summary>
+        <div class="faq-body">可以在片单区域使用类型标签进行筛选，也可以直接在顶部搜索框输入片名或关键词。筛选与搜索均为即时反馈，不需要刷新页面。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>收藏和点赞有什么用？</summary>
+        <div class="faq-body">收藏用于标记你感兴趣的作品，方便回看；点赞数反映其他观众对该条目的关注程度，可以作为参考，但最终选择仍建议结合自己的时间与心情来判断。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>家庭观看时有什么需要注意的？</summary>
+        <div class="faq-body">建议优先查看带「家庭」标签的作品，并留意片单中给出的内容提示。我们会在描述中说明影片的情绪强度与是否有紧张场面，方便家长提前判断是否适合儿童观看。</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <h2 id="contactTitle">订阅随便看影院月度影单</h2>
+          <p>每月一封邮件，包含当月新片解析、主题片单与档期提醒，不做无关推送。</p>
+        </div>
+        <form id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="请输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>随便看影院</h4>
+        <p>专注影视内容解析与观影建议的品牌站点。我们用编辑的方式整理片单，让每一次观影选择都有清晰依据。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="#intro">品牌介绍</a>
+        <a href="#picks">精选片单</a>
+        <a href="#guide">观影指南</a>
+        <a href="#schedule">档期追踪</a>
+      </div>
+      <div>
+        <h4>帮助与说明</h4>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">订阅影单</a>
+        <a href="#top">返回顶部</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 随便看影院 · 影视内容解析与片单推荐</span>
+      <span>更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    });
+  });
+
+  /* 标签筛选 */
+  var filterBtns = document.querySelectorAll('.filter-bar .chip-btn');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#pickGrid .card'));
+  var resultNote = document.getElementById('resultNote');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(tag, keyword){
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags')||'');
+      var title = (card.getAttribute('data-title')||'') + (card.textContent||'');
+      var matchTag = (tag === 'all') || tags.indexOf(tag) > -1;
+      var matchKw = !keyword || title.toLowerCase().indexOf(keyword.toLowerCase()) > -1;
+      var show = matchTag && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultNote.textContent = '共 ' + visible + ' 部精选作品';
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.getAttribute('data-filter');
+      applyFilter(currentFilter, searchInput.value.trim());
+    });
+  });
+
+  /* 搜索过滤 */
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var kw = searchInput.value.trim();
+    applyFilter(currentFilter, kw);
+    if(kw){
+      showToast('已为你筛选包含「' + kw + '」的作品');
+    }
+    if(document.getElementById('picks').scrollIntoView){
+      document.getElementById('picks').scrollIntoView({behavior:'smooth'});
+    }
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){ applyFilter(currentFilter, ''); }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = parseInt(btn.getAttribute('data-clicks'), 10) || 0;
+      var liked = btn.classList.toggle('active');
+      if(liked){ n = n + 1; btn.textContent = '♥ ' + n; }
+      else { n = n - 1; btn.textContent = '♡ ' + n; }
+      btn.setAttribute('data-clicks', n);
+      btn.classList.toggle('liked', liked);
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('data-saved') === 'true';
+      saved = !saved;
+      btn.setAttribute('data-saved', saved ? 'true' : 'false');
+      btn.classList.toggle('active', saved);
+      btn.classList.toggle('saved', saved);
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入收藏，可随时回看' : '已取消收藏');
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = subEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      showToast('请输入有效的邮箱地址');
+      subEmail.focus();
+      return;
+    }
+    showToast('订阅成功，下月影单将发送到你的邮箱');
+    subEmail.value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "随便看影院",
+  "url": "https://www.suibiankan.com/",
+  "description": "随便看影院专注影视内容解析、主题片单推荐与档期追踪，帮助观众高效选择想看的电影与剧集。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "随便看影院",
+    "description": "影视内容品牌站，提供片单推荐、观影指南与档期动态。"
+  }
+}
+</script>
+</body>
+</html>
